@@ -1,0 +1,22 @@
+﻿* { transition: all 0.3s ease; }
+body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+.custom-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+.menu-card { transition: transform 0.2s; cursor: pointer; border-radius: 12px; }
+.menu-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.order-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #dee2e6; }
+.remove-btn { background: none; border: none; color: #dc3545; cursor: pointer; }
+.card-header { background: linear-gradient(135deg, #ff6b6b, #ee5a24); color: white; }
+.payment-option { padding: 12px; margin: 8px 0; border: 2px solid #dee2e6; border-radius: 10px; cursor: pointer; }
+.payment-option:hover { border-color: #28a745; background-color: #f0fff4; }
+.payment-option.selected { border-color: #28a745; background-color: #d4edda; }
+.receipt { background: white; padding: 20px; border-radius: 10px; font-family: 'Courier New', monospace; }
+.dark-mode { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+.dark-mode .card { background-color: #2c2c54; color: white; }
+.dark-mode .text-muted { color: #b0b0d0 !important; }
+.dark-mode .text-success { color: #00ff9d !important; }
+.dark-mode .receipt { background-color: #1a1a2e; color: #00ff9d; border: 1px solid #00ff9d; }
+.dark-mode .modal-content { background-color: #2c2c54; color: white; }
+.dark-mode .form-control, .dark-mode .form-select { background-color: #1a1a2e; color: white; border-color: #4a4a6a; }
+.order-scroll { max-height: 350px; overflow-y: auto; }
+.receipt-scroll { max-height: 400px; overflow-y: auto; }
+@media (max-width: 768px) { .custom-container { padding: 0 10px; } }

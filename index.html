@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Ordering System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="custom-container w-100">
+            <a class="navbar-brand" href="#"><i class="fas fa-utensils"></i> Yesterday's Resto 🍔</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><button id="darkModeToggle" class="btn btn-outline-light me-2"><i class="fas fa-moon"></i> Dark Mode</button></li>
+                    <li class="nav-item"><button id="viewReceiptsBtn" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#receiptHistoryModal"><i class="fas fa-receipt"></i> Daily Sales 📋</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="custom-container mt-3"><div class="alert alert-success text-center"><h4>🎉 Grand Opening Special!</h4><p>Get 10% off on orders above ₱500 | Free delivery on ₱800+ | Use code: <strong>FOODIE10</strong></p></div></div>
+    <div class="custom-container my-3">
+        <div class="row g-3">
+            <div class="col-lg-7 col-md-12 mb-3"><div class="card"><div class="card-header"><h4><i class="fas fa-hamburger"></i> Our Premium Menu</h4></div><div class="card-body"><div class="mb-3"><div class="row g-2"><div class="col-md-6"><input type="text" id="searchInput" class="form-control" placeholder="🔍 Search menu..."></div><div class="col-md-6"><select id="categoryFilter" class="form-select"><option value="all">All Categories</option><option value="burger">🍔 Burgers (4 items)</option><option value="pizza">🍕 Pizzas (4 items)</option><option value="pasta">🍝 Pastas (4 items)</option><option value="drinks">🥤 Drinks (4 items)</option></select></div></div></div><div class="row g-2" id="menuContainer"></div></div></div></div>
+            <div class="col-lg-5 col-md-12"><div class="card sticky-top" style="top: 70px;"><div class="card-header"><h4><i class="fas fa-shopping-cart"></i> Your Order</h4></div><div class="card-body"><div class="order-scroll" id="orderList"><p class="text-muted text-center">✨ Your cart is empty</p></div><hr><div class="d-flex justify-content-between"><h5>Subtotal:</h5><h5>₱<span id="totalPrice">0.00</span></h5></div><div class="d-flex justify-content-between mb-2"><small>Items:</small><small><span id="itemCount">0</span> item(s)</small></div><button id="clearOrderBtn" class="btn btn-danger w-100 mb-2"><i class="fas fa-trash-alt"></i> Clear Order</button><button id="checkoutBtn" class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#paymentModal"><i class="fas fa-credit-card"></i> Proceed to Payment</button></div></div></div>
+        </div>
+    </div>
+    <div class="modal fade" id="paymentModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header bg-success text-white"><h5><i class="fas fa-wallet"></i> Select Payment Method</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><div id="paymentOptions"><div class="payment-option" data-payment="cash"><i class="fas fa-money-bill-wave"></i> <strong>Cash</strong></div><div class="payment-option" data-payment="card"><i class="fas fa-credit-card"></i> <strong>Card</strong></div><div class="payment-option" data-payment="gcash"><i class="fas fa-mobile-alt"></i> <strong>GCash</strong></div><div class="payment-option" data-payment="maya"><i class="fas fa-mobile-alt"></i> <strong>Maya</strong></div><div class="payment-option" data-payment="gotyme"><i class="fas fa-university"></i> <strong>GoTyme</strong></div></div><div class="mt-3"><label>Amount Tendered:</label><input type="number" id="cashAmount" class="form-control" placeholder="Enter amount" disabled></div><div id="changeDisplay" class="alert alert-info mt-2 d-none"></div></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" id="confirmPaymentBtn" class="btn btn-success">Confirm Payment</button></div></div></div></div>
+    <div class="modal fade" id="receiptModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-info text-white"><h5><i class="fas fa-receipt"></i> Your Receipt</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><div id="receiptContent" class="receipt"></div></div><div class="modal-footer"><button type="button" id="downloadReceiptBtn" class="btn btn-primary"><i class="fas fa-download"></i> Download</button><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+    <div class="modal fade" id="receiptHistoryModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-xl"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5><i class="fas fa-chart-line"></i> Daily Sales Log</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="row"><div class="col-md-7"><h6>📋 Today's Transactions</h6><div class="receipt-scroll" id="receiptHistoryList"><p>No transactions yet</p></div></div><div class="col-md-5"><h6>📊 Summary</h6><div><p>Total Orders: <strong id="totalOrdersCount">0</strong></p><p>Total Revenue: <strong>₱<span id="totalRevenue">0.00</span></strong></p><p>Popular Item: <strong id="popularItem">-</strong></p></div><button id="clearDailyLogBtn" class="btn btn-danger btn-sm w-100">Clear Log</button></div></div></div></div></div></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
