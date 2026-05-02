@@ -1,4 +1,6 @@
-﻿# 🍔 Yesterday's Resto - Restaurant Ordering System
+﻿# 🍔 Restaurant Ordering System
+
+Complete Restaurant Ordering System with Bootstrap, DOM manipulation, payment methods, and daily sales log.
 
 ## 📋 Project Overview
 A fully responsive restaurant ordering system built with HTML, CSS, Bootstrap, and JavaScript for real-world food establishment use.
